@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Trash Bin</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .trash-list { background: #fff; border-radius: 10px; padding: 18px; box-shadow: 0 2px 8px rgba(119,0,255,0.07); }
+        .trash-list li { margin-bottom: 10px; }
+        .trash-list form { display:inline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Trash Bin</h1>
+        <ul class="trash-list">
+            {% for file in files %}
+                <li>{{ file }}
+                    <form method="post" action="/restore_file/{{ file }}" style="display:inline;">
+                        <button type="submit" style="background:#00b8d9; color:#fff; border:none; border-radius:5px; padding:4px 12px;">Restore</button>
+                    </form>
+                </li>
+            {% else %}
+                <li>No files in trash.</li>
+            {% endfor %}
+        </ul>
+        <div style="margin-top:24px;"><a href="/dashboard">&larr; Back to Dashboard</a></div>
+    </div>
+</body>
+</html>

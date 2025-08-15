@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>User Profile</h1>
+        {% if user.profile_pic %}
+            <img src="/static/{{ user.profile_pic }}" alt="Profile Picture" style="max-width:100px;max-height:100px;"><br>
+        {% endif %}
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <a href="/edit_profile">Edit Profile</a> |
+        <a href="/dashboard">Back to Dashboard</a> |
+        <a href="/logout">Logout</a>
+        <hr>
+        <h2>Activity Log</h2>
+        {% if activity and activity|length > 0 %}
+            <ul>
+            {% for entry in activity %}
+                <li>{{ entry }}</li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p>No activity yet.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

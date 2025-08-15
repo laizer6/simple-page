@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .dashboard-menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .dashboard-menu a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 140px;
+            height: 120px;
+            background: #f8f8fa;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            text-decoration: none;
+            color: #222;
+            font-weight: 500;
+            font-size: 16px;
+            transition: box-shadow 0.2s, background 0.2s;
+        }
+        .dashboard-menu a:hover {
+            background: #e0d7fa;
+            box-shadow: 0 4px 16px rgba(119,0,255,0.13);
+            color: #7700ff;
+        }
+        .dashboard-menu .icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .section {
+            margin-top: 40px;
+        }
+        .notifications {
+            background: #fffbe6;
+            border: 1px solid #ffe58f;
+            border-radius: 8px;
+            padding: 12px 18px;
+            margin-bottom: 20px;
+        }
+        @media (max-width: 900px) {
+            .chat-call-row {
+                flex-direction: column;
+                gap: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" style="max-width:1200px;">
+        <h1>Dashboard</h1>
+        <p>Welcome, {{ user.email }}!</p>
+        <div class="dashboard-menu">
+            <a href="/profile"><span class="icon">👤</span>Profile</a>
+            <a href="/edit_profile"><span class="icon">✏️</span>Edit Profile</a>
+            <a href="/upload"><span class="icon">📤</span>Upload File</a>
+            <a href="/reset_password"><span class="icon">🔑</span>Reset Password</a>
+            <a href="/logout"><span class="icon">🚪</span>Logout</a>
+            {% if user.is_admin %}
+                <a href="/admin/users"><span class="icon">🛡️</span>Admin: User List</a>
+            {% endif %}
+        </div>
+        <div class="section">
+            <h2>All Uploaded Files</h2>
+            <ul>
+                {% for file in all_files %}
+                    <li>
+                        {{ file.filename }} ({{ file.user_folder }})
+                        <a href="/download/{{ file.filename }}?user={{ file.user_folder }}">Download</a>
+                        {% if file.preview_type == 'image' %}
+                            <br><img src="/preview/{{ file.filename }}?user={{ file.user_folder }}" alt="Preview" style="max-width:120px; max-height:80px; margin-top:4px; border-radius:6px;">
+                        {% elif file.preview_type == 'pdf' %}
+                            <br><iframe src="/preview/{{ file.filename }}?user={{ file.user_folder }}" width="120" height="80" style="border:none; margin-top:4px; border-radius:6px;"></iframe>
+                        {% elif file.preview_type == 'text' %}
+                            <br><pre style="max-width:220px; max-height:80px; overflow:auto; background:#f8f8fa; border-radius:6px; margin-top:4px; padding:4px 8px;">{{ file.preview_content }}</pre>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="section" style="margin-top:32px;">
+            <h2>Who's Online</h2>
+            <ul>
+                {% for u in online_users %}
+                    <li>{{ u.email }} {% if u.is_admin %}<span style="color:#7700ff; font-weight:600;">[Admin]</span>{% endif %}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="notifications" style="margin-top:32px;">
+            <h2>Notifications</h2>
+            <ul>
+                {% for note in notifications %}
+                    <li>{{ note }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="section" style="margin-top:32px;">
+            <h2>Activity Feed</h2>
+            <ul>
+                {% for entry in activity_feed %}
+                    <li>{{ entry }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="section">
+            <h2>Analytics</h2>
+            <p><strong>Files uploaded:</strong> {{ file_count }}</p>
+            {% if last_login %}<p><strong>Last login:</strong> {{ last_login }}</p>{% endif %}
+            {% if user.is_admin %}
+                <p><strong>Total users:</strong> {{ total_users }}</p>
+                {% if most_active %}<p><strong>Most active user:</strong> {{ most_active }}</p>{% endif %}
+            {% endif %}
+        </div>
+        <div class="section">
+            <h2>Recent Activity</h2>
+            {% if activity and activity|length > 0 %}
+                <ul>
+                {% for entry in activity %}
+                    <li>{{ entry }}</li>
+                {% endfor %}
+                </ul>
+            {% else %}
+                <p>No activity yet.</p>
+            {% endif %}
+        </div>
+        <div class="section" style="margin-top:32px;">
+            <h2>Direct Messaging</h2>
+            <form action="/message" method="post" style="display:flex; gap:8px; align-items:center;">
+                <select name="recipient" required style="padding:6px 10px; border-radius:5px;">
+                    <option value="">Select user</option>
+                    {% for u in all_users if u.email != user.email %}
+                        <option value="{{ u.email }}">{{ u.email }}</option>
+                    {% endfor %}
+                </select>
+                <input type="text" name="message" placeholder="Type a message..." required style="flex:1; padding:6px 10px; border-radius:5px;">
+                <button type="submit" style="padding:6px 18px; background:#00b8d9; color:#fff; border:none; border-radius:5px; font-weight:600;">Send</button>
+            </form>
+            <div class="activity-feed" style="margin-top:10px;">
+                <h3 style="margin:0 0 8px 0; font-size:1.1em;">Your Messages</h3>
+                <ul>
+                    {% for msg in user_messages %}
+                        <li><b>{{ msg.sender }}</b> to <b>{{ msg.recipient }}</b>: {{ msg.content }} <span style="color:#bbb; font-size:0.9em;">({{ msg.timestamp }})</span></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        <div class="section" style="margin-top:32px;">
+            <h2>File Sharing</h2>
+            <form action="/share_file" method="post" style="display:flex; gap:8px; align-items:center;">
+                <select name="file" required style="padding:6px 10px; border-radius:5px;">
+                    <option value="">Select file</option>
+                    {% for file in user_files %}
+                        <option value="{{ file.filename }}">{{ file.filename }}</option>
+                    {% endfor %}
+                </select>
+                <select name="recipient" required style="padding:6px 10px; border-radius:5px;">
+                    <option value="">Share with...</option>
+                    {% for u in all_users if u.email != user.email %}
+                        <option value="{{ u.email }}">{{ u.email }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit" style="padding:6px 18px; background:#7700ff; color:#fff; border:none; border-radius:5px; font-weight:600;">Share</button>
+            </form>
+            <div class="activity-feed" style="margin-top:10px;">
+                <h3 style="margin:0 0 8px 0; font-size:1.1em;">Files Shared With You</h3>
+                <ul>
+                    {% for shared in shared_files %}
+                        <li>{{ shared.filename }} from <b>{{ shared.owner }}</b></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        <div class="section" style="margin-top:32px;">
+            <h2>Profile Badges</h2>
+            <ul>
+                <li><b>{{ user.email }}</b> {% if user.is_admin %}<span class="badge badge-admin">Admin</span>{% else %}<span class="badge badge-user">User</span>{% endif %}</li>
+                {% for badge in user.badges %}
+                    <li><span class="badge badge-achieve">🏅 {{ badge }}</span></li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="section" style="margin-top:32px;">
+            <h2>Search & Filter</h2>
+            <form action="/search" method="get" style="display:flex; gap:8px; align-items:center;">
+                <input type="text" name="q" placeholder="Search files, users, messages..." style="flex:1; padding:6px 10px; border-radius:5px;">
+                <button type="submit" style="padding:6px 18px; background:#222; color:#fff; border:none; border-radius:5px; font-weight:600;">Search</button>
+            </form>
+        </div>
+        <div class="section" style="margin-top:32px;">
+            <h2>Theme</h2>
+            <button id="toggle-dark" style="padding:7px 22px; background:#333; color:#fff; border:none; border-radius:6px; font-weight:700;">Toggle Dark Mode</button>
+            <script>
+                document.getElementById('toggle-dark').onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+                };
+                if(localStorage.getItem('darkMode') === 'true') {
+                    document.body.classList.add('dark-mode');
+                }
+            </script>
+        </div>
+        {% if user.is_admin %}
+        <div class="section" style="margin-top:32px;">
+            <h2>Admin Analytics</h2>
+            <ul>
+                <li>Total Users: {{ total_users }}</li>
+                <li>Total Files: {{ total_files }}</li>
+                <li>Storage Used: {{ storage_used }} MB</li>
+                <li>Most Active User: {{ most_active }}</li>
+                <li>Recent Logins: {% for login in recent_logins %}{{ login }}, {% endfor %}</li>
+            </ul>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

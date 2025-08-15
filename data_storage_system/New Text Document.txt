@@ -1,0 +1,17 @@
+simple_notes/
+├── app.py
+├── run_app.py
+├── templates/
+│   ├── login.html
+│   ├── verify_2fa.html
+│   ├── register.html
+│   ├── dashboard.html
+│   └── edit_note.html
+├── static/
+│   └── style.css
+├── README.md
+├── notes.db  # created at runtime, not included
+└── uploads/  # directory for uploaded files
+
+
+https://chatgpt.com/s/m_6887b25538c0819193374d7caad4bc6b

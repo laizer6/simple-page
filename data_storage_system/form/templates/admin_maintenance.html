@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Maintenance</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .stats-box { background: #fff; border-radius: 10px; padding: 24px; box-shadow: 0 2px 8px rgba(119,0,255,0.07); margin: 40px auto; max-width: 500px; }
+        .stats-box h2 { margin-bottom: 18px; }
+        .stats-box ul { list-style: none; padding: 0; }
+        .stats-box li { margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <div class="stats-box">
+        <h2>System Maintenance & Stats</h2>
+        <ul>
+            <li><b>Platform:</b> {{ sysinfo.platform }}</li>
+            <li><b>Disk Total:</b> {{ sysinfo.disk_total }} MB</li>
+            <li><b>Disk Used:</b> {{ sysinfo.disk_used }} MB</li>
+            <li><b>Disk Free:</b> {{ sysinfo.disk_free }} MB</li>
+            <li><b>Total Users:</b> {{ user_count }}</li>
+            <li><b>Total Files:</b> {{ file_count }}</li>
+        </ul>
+        <div style="margin-top:24px;"><a href="/dashboard">&larr; Back to Dashboard</a></div>
+    </div>
+</body>
+</html>

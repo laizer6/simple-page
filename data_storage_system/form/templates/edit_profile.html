@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Edit Profile</h1>
+        <form method="POST" enctype="multipart/form-data">
+            <label>Email:</label>
+            <input type="email" name="email" value="{{ user.email }}" required><br>
+            <label>New Password (leave blank to keep current):</label>
+            <input type="password" name="password"><br>
+            <label>Profile Picture:</label>
+            <input type="file" name="profile_pic" accept="image/*"><br>
+            {% if user.profile_pic %}
+                <img src="/static/{{ user.profile_pic }}" alt="Profile Picture" style="max-width:100px;max-height:100px;"><br>
+            {% endif %}
+            <button type="submit">Update</button>
+        </form>
+        <form method="POST" action="/delete_account" onsubmit="return confirm('Are you sure you want to delete your account?');">
+            <button type="submit" style="background:#d32f2f;color:#fff;">Delete Account</button>
+        </form>
+        <a href="/profile">Back to Profile</a>
+    </div>
+</body>
+</html>

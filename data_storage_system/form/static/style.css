@@ -1,0 +1,128 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f8fa;
+    border-radius: 30%;
+    margin: 0;
+    padding: 0;
+}
+.container {
+    max-width: 400px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    padding: 32px 24px;
+}
+h1, h2 {
+    text-align: center;
+    color: #7700ff;
+}
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+button {
+    padding: 10px;
+    background: #7700ff;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+button:hover {
+    background: #a855ff;
+}
+.error {
+    color: #d32f2f;
+    font-size: 14px;
+    margin-top: 8px;
+    list-style: none;
+    padding: 0;
+}
+a {
+    color: #7700ff;
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+.file-preview-img {
+    max-width: 120px;
+    max-height: 80px;
+    margin-top: 4px;
+    border-radius: 6px;
+}
+.file-preview-pdf {
+    border: none;
+    margin-top: 4px;
+    border-radius: 6px;
+}
+.file-preview-text {
+    max-width: 220px;
+    max-height: 80px;
+    overflow: auto;
+    background: #f8f8fa;
+    border-radius: 6px;
+    margin-top: 4px;
+    padding: 4px 8px;
+}
+.online-user-admin {
+    color: #7700ff;
+    font-weight: 600;
+}
+.activity-feed {
+    background: #f4f4f4;
+    border-radius: 8px;
+    padding: 12px 18px;
+    margin-bottom: 20px;
+}
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.95em;
+    font-weight: 600;
+    margin-left: 8px;
+}
+.badge-admin {
+    background: linear-gradient(90deg, #7700ff 60%, #00b8d9 100%);
+    color: #fff;
+}
+.badge-user {
+    background: #e0d7fa;
+    color: #7700ff;
+}
+.badge-achieve {
+    background: #ffe58f;
+    color: #b8860b;
+}
+.dark-mode {
+    background: #181828 !important;
+    color: #f8f8fa !important;
+}
+.dark-mode .container, .dark-mode .section, .dark-mode .chat-box, .dark-mode .call-box, .dark-mode .activity-feed {
+    background: #23233a !important;
+    color: #f8f8fa !important;
+    border-color: #333 !important;
+}
+.dark-mode input, .dark-mode select, .dark-mode textarea {
+    background: #23233a !important;
+    color: #f8f8fa !important;
+    border: 1px solid #444 !important;
+}
+.dark-mode button {
+    background: #333 !important;
+    color: #fff !important;
+}
+.dark-mode .badge-admin {
+    background: linear-gradient(90deg, #00b8d9 60%, #7700ff 100%);
+}

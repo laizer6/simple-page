@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Results</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .results-section { margin-top: 32px; }
+        .results-section h2 { margin-bottom: 10px; }
+        .results-list { background: #fff; border-radius: 10px; padding: 18px; box-shadow: 0 2px 8px rgba(119,0,255,0.07); }
+        .results-list li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Search Results for "{{ q }}"</h1>
+        <div class="results-section">
+            <h2>Files</h2>
+            <ul class="results-list">
+                {% for file in files %}
+                    <li>{{ file.filename }} ({{ file.user_folder }}) <a href="/download/{{ file.filename }}?user={{ file.user_folder }}">Download</a></li>
+                {% else %}
+                    <li>No files found.</li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="results-section">
+            <h2>Users</h2>
+            <ul class="results-list">
+                {% for user in users %}
+                    <li>{{ user.email }} {% if user.is_admin %}<span class="badge badge-admin">Admin</span>{% endif %}</li>
+                {% else %}
+                    <li>No users found.</li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="results-section">
+            <h2>Messages</h2>
+            <ul class="results-list">
+                {% for msg in messages %}
+                    <li><b>{{ msg.sender_id }}</b> to <b>{{ msg.recipient_id }}</b>: {{ msg.content }} <span style="color:#bbb; font-size:0.9em;">({{ msg.timestamp }})</span></li>
+                {% else %}
+                    <li>No messages found.</li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div style="margin-top:24px;"><a href="/dashboard">&larr; Back to Dashboard</a></div>
+    </div>
+</body>
+</html>
